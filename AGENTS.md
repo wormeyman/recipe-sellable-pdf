@@ -20,7 +20,8 @@ WPRM-powered sites.
 - HTML is rendered from `templates/recipe.php` with the recipe data exposed as
   `$rspdf` (an array, not the WPRM object). All other template locals are
   prefixed `$rspdf_` to satisfy Plugin Check.
-- PDF is rendered via **Dompdf 3.1.5**, vendored in `vendor/`.
+- PDF is rendered via **Dompdf**, vendored in `vendor/`. `composer.lock` holds
+  the exact version.
 - Recipe image is loaded from local uploads (no HTTP), resized via
   `wp_get_image_editor()`, and embedded as a `data:` URI.
 
@@ -98,7 +99,8 @@ and renders with `esc_html()`. Empty/zero values are skipped. Guarded with
    - Use `wp_delete_file()` not `unlink()`.
    - Prefix every plugin-scope function and variable with `rspdf_` or `RSPDF_`.
    - `readme.txt` "Tested up to" must match the current released WordPress
-     version (currently 7.0).
+     version. Check wordpress.org for the version before a release instead of
+     trusting a number written here.
    - No hidden files in the distributed zip (`.gitignore` is excluded from the
      release zip - see "Building a release" below).
 
@@ -125,18 +127,13 @@ app. Site path:
 `/Users/ericjohnson/Local Sites/eawplugindev/app/public/`. It has WP Recipe
 Maker (free + premium) and `plugin-check` installed.
 
-Unlike the old Studio/Playground setup, Local runs a real local server and
-**honors symlinks**, so this repo is symlinked straight into the site - no
-rsync needed, edits are live:
+Local runs a real local server and **honors symlinks**, so this repo is
+symlinked straight into the site - no rsync needed, edits are live:
 
 ```fish
 ln -s /Users/ericjohnson/GitHub/recipe-sellable-pdf \
   "/Users/ericjohnson/Local Sites/eawplugindev/app/public/wp-content/plugins/recipe-sellable-pdf"
 ```
-
-(The previous WordPress Studio site at `localhost:8883` is retired; it ran
-Playground/WebAssembly, which dereferenced symlinks and required an rsync to
-push changes.)
 
 ## Running tests / verification
 
