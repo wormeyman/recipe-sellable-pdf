@@ -198,6 +198,9 @@ Renovate only tracks the packages named in `composer.json` (PHP, Dompdf,
 PUC). Packages those pull in, such as `masterminds/html5` under Dompdf, get
 updated through Renovate's lock file maintenance, which is on in
 `renovate.json`. Its PRs update `composer.lock` and `vendor/` together.
+Renovate's `minimumReleaseAge` only holds back the named packages, so
+`composer.json` sets Composer's own `policy.cooldown.period` to 48 hours as
+well. That holds back the pulled-in packages too, during any `composer update`.
 
 ## What's NOT here yet
 
