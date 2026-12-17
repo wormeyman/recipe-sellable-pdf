@@ -1,2 +1,5 @@
-.DS_Store
+# Release build output (see .github/workflows/release.yml)
+/recipe-sellable-pdf/
 *.zip
+
+.DS_Store
