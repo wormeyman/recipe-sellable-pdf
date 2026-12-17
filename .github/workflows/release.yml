@@ -34,7 +34,7 @@ jobs:
       - name: Build zip
         run: |
           mkdir recipe-sellable-pdf
-          cp -r recipe-sellable-pdf.php readme.txt LICENSE includes templates vendor recipe-sellable-pdf/
+          cp -r recipe-sellable-pdf.php readme.txt LICENSE composer.json composer.lock includes templates vendor recipe-sellable-pdf/
           # Vendored packages can carry hidden files (a .gitkeep in
           # thecodingmachine/safe). Plugin Check rejects hidden files.
           find recipe-sellable-pdf -name '.*' -type f -delete
