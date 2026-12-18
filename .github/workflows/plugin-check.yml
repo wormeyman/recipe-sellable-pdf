@@ -17,6 +17,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # vendor/ is not committed. Install it from composer.lock so the
+      # autoloader is always rebuilt to match the installed packages.
+      # ubuntu-latest ships PHP and Composer.
+      - name: Install Composer packages
+        run: |
+          php --version | head -n 1
+          composer --version
+          composer install --no-dev --optimize-autoloader --no-interaction --no-progress
+
       # Check the same files release.yml puts in the zip, in a folder named
       # after the plugin slug, so CLAUDE.md, renovate.json and .github/
       # are not scanned.

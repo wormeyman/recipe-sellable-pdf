@@ -1,3 +1,6 @@
+# Composer packages. CI installs them from composer.lock (see .github/workflows/).
+/vendor/
+
 # Release build output (see .github/workflows/release.yml)
 /recipe-sellable-pdf/
 *.zip

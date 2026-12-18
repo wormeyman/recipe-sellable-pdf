@@ -22,7 +22,7 @@ Brand colors and footer text default to your site name and home URL. To override
 
 == Installation ==
 
-This plugin bundles Dompdf via Composer. The release zip already includes `vendor/`; if you're installing from a git clone, run `composer install` in the plugin directory before activating.
+This plugin bundles Dompdf via Composer. The release zip already includes `vendor/`. The git repository does not, so if you install from a git clone, run `composer install --no-dev` in the plugin directory before activating.
 
 1. Upload the plugin folder to `/wp-content/plugins/`, or install the release zip via Plugins → Add New → Upload Plugin.
 2. Activate the plugin.
