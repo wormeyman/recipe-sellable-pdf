@@ -13,5 +13,11 @@
     "minimumReleaseAge": "25 hours",
     "schedule": []
   },
-  "osvVulnerabilityAlerts": true
+  "osvVulnerabilityAlerts": true,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "* * * * 4,5"
+    ]
+  }
 }
