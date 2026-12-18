@@ -28,9 +28,18 @@ jobs:
         run: |
           sed -i "s/^Stable tag: .*/Stable tag: ${{ steps.version.outputs.version }}/" readme.txt
 
+      # vendor/ is not committed. Install it from composer.lock so the
+      # autoloader is always rebuilt to match the installed packages.
+      # ubuntu-latest ships PHP and Composer.
+      - name: Install Composer packages
+        run: |
+          php --version | head -n 1
+          composer --version
+          composer install --no-dev --optimize-autoloader --no-interaction --no-progress
+
       # The top folder must be named recipe-sellable-pdf, the folder every
-      # site already has the plugin in. vendor/ is committed, so the zip is
-      # install-ready with no composer step.
+      # site already has the plugin in. vendor/ comes from the step above,
+      # so the zip is install-ready.
       - name: Build zip
         run: |
           mkdir recipe-sellable-pdf

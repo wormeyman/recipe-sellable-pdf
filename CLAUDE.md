@@ -21,12 +21,12 @@ WPRM-powered sites.
 - HTML is rendered from `templates/recipe.php` with the recipe data exposed as
   `$rspdf` (an array, not the WPRM object). All other template locals are
   prefixed `$rspdf_` to satisfy Plugin Check.
-- PDF is rendered via **Dompdf**, vendored in `vendor/`. `composer.lock` holds
-  the exact version.
+- PDF is rendered via **Dompdf**, a Composer package. `composer.lock` holds
+  the exact version. `vendor/` is not in git; run `composer install` to get it.
 - Recipe image is loaded from local uploads (no HTTP), resized via
   `wp_get_image_editor()`, and embedded as a `data:` URI.
 - Installed sites update themselves from this repo's GitHub releases through
-  **Plugin Update Checker** (PUC), also a Composer package in `vendor/`. See
+  **Plugin Update Checker** (PUC), also a Composer package. See
   "Updates and releases" below.
 
 ## Sanitization contract
@@ -149,6 +149,15 @@ ln -s /Users/ericjohnson/GitHub/recipe-sellable-pdf \
   "/Users/ericjohnson/Local Sites/eawplugindev/app/public/wp-content/plugins/recipe-sellable-pdf"
 ```
 
+`vendor/` is not in git, so run `composer install` in the checkout first
+(carter has Composer through Homebrew). As of 2026-12-17 the symlink and the
+`/Users/ericjohnson/GitHub/recipe-sellable-pdf` checkout were both gone, so
+check before relying on this setup.
+
+hammond has no PHP. There, run Composer through Docker: `docker run --rm
+--volume "$PWD":/app --workdir /app composer:2 composer install`. Under
+rootless Docker the container's root is `eric`, so don't add `--user`.
+
 ## Running tests / verification
 
 - **PHP syntax:** `for f in *.php includes/*.php templates/*.php; php -l $f; end`
@@ -189,15 +198,22 @@ To release:
 Keep the zip's top folder named `recipe-sellable-pdf`. That is the folder every
 site already has the plugin in.
 
-`vendor/` is committed on purpose, so the zip is install-ready with no
-Composer step. After changing dependencies, run `composer update` (or
-`composer require ...`) and commit `composer.json`, `composer.lock` and
-`vendor/` together.
+`vendor/` is **not** committed. Both workflows run `composer install --no-dev
+--optimize-autoloader` from `composer.lock`, so the zip is still
+install-ready. After changing dependencies, commit `composer.json` and
+`composer.lock` only.
+
+Why not commit `vendor/`: Renovate runs Composer with `--no-autoloader`, so
+its PRs updated the packages in a committed `vendor/` without rebuilding
+`vendor/composer/autoload_*.php`. On 2026-12-17 its lock file maintenance PR
+(#10) removed `thecodingmachine/safe` while the old autoloader still loaded
+it, a fatal error on every site. Plugin Check caught it. Building `vendor/` in
+CI rebuilds the autoloader every time.
 
 Renovate only tracks the packages named in `composer.json` (PHP, Dompdf,
 PUC). Packages those pull in, such as `masterminds/html5` under Dompdf, get
 updated through Renovate's lock file maintenance, which is on in
-`renovate.json`. Its PRs update `composer.lock` and `vendor/` together.
+`renovate.json`.
 Renovate's `minimumReleaseAge` only holds back the named packages, so
 `composer.json` sets Composer's own `policy.cooldown.period` to 48 hours as
 well. That holds back the pulled-in packages too, during any `composer update`.
