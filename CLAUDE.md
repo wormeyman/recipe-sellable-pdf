@@ -134,6 +134,12 @@ and renders with `esc_html()`. Empty/zero values are skipped. Guarded with
    `WordPress.Security.EscapeOutput.OutputNotEscaped` - the existing
    `phpcs:ignore` line is correct; escaping would corrupt the binary.
 
+6. **License: GPLv2 or later.** WordPress requires a GPL-compatible license,
+   and the plugin header, `readme.txt`, `composer.json` and `LICENSE` all say
+   GPLv2 or later. Keep the "or later": `dompdf/php-svg-lib` is
+   LGPL-3.0-or-later, which works with GPLv3 but not with GPLv2 only. Any new
+   dependency must have a GPL-compatible license (MIT, BSD, LGPL, GPL).
+
 ## Local dev with Local (Local by Flywheel)
 
 The current dev site is **https://eawplugindev.local/**, run by the **Local**

@@ -8,8 +8,8 @@ Author: Eric Johnson
 Author URI: https://ericjohnson.guru/
 Requires PHP: 8.1
 Update URI: https://github.com/wormeyman/recipe-sellable-pdf/
-License: MIT
-License URI: https://opensource.org/licenses/MIT
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 */
 
 defined( 'ABSPATH' ) or die();

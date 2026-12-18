@@ -5,8 +5,8 @@ Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.1
 Stable tag: 0.4.0
-License: MIT
-License URI: https://opensource.org/licenses/MIT
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Generate sellable-quality PDFs of your WP Recipe Maker recipes, server-side, with one click.
 
@@ -56,7 +56,9 @@ This plugin reads that setting via `WPRM_Recipe::author()` and falls back to the
 = 0.4.0 =
 * Add automatic updates from GitHub releases (Plugin Update Checker 6.0). Updates show up under Dashboard → Updates like any other plugin. Sites on 0.3.1 or older need this version installed by hand once.
 * Add an Update URI header so WordPress.org never offers a same-named plugin as an update.
+* Security: update masterminds/html5, which Dompdf uses, to 2.13.0.
 * Tested up to WordPress 7.2.
+* Change the license from MIT to GPLv2 or later, the license WordPress requires for plugins.
 
 = 0.3.1 =
 * Security: update Dompdf to 3.1.6.

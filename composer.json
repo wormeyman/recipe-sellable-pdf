@@ -2,7 +2,7 @@
     "name": "wormeyman/recipe-sellable-pdf",
     "description": "Sellable-quality PDFs of WP Recipe Maker recipes, generated server-side.",
     "type": "wordpress-plugin",
-    "license": "MIT",
+    "license": "GPL-2.0-or-later",
     "require": {
         "php": ">=8.1",
         "dompdf/dompdf": "^3.0",
