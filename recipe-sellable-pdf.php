@@ -3,7 +3,7 @@
 Plugin Name: Recipe Sellable PDF
 Plugin URI: https://github.com/wormeyman/recipe-sellable-pdf
 Description: One-click sellable-quality PDFs of WP Recipe Maker recipes, generated server-side. Adds a "Sellable PDF" submenu under WP Recipe Maker and a `wp recipe-pdf generate` WP-CLI command.
-Version: 0.4.0
+Version: 0.4.1
 Author: Eric Johnson
 Author URI: https://ericjohnson.guru/
 Requires PHP: 8.1
@@ -14,7 +14,7 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 defined( 'ABSPATH' ) or die();
 
-define( 'RSPDF_VERSION', '0.4.0' );
+define( 'RSPDF_VERSION', '0.4.1' );
 define( 'RSPDF_PATH', plugin_dir_path( __FILE__ ) );
 define( 'RSPDF_URL', plugin_dir_url( __FILE__ ) );
 

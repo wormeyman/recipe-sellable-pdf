@@ -4,7 +4,7 @@ Tags: wprm, wp-recipe-maker, pdf, recipe
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.4.0
+Stable tag: 0.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,10 @@ This plugin reads that setting via `WPRM_Recipe::author()` and falls back to the
 * The `mbstring` and `gd` PHP extensions (standard on all modern WordPress hosts).
 
 == Changelog ==
+
+= 0.4.1 =
+* Update sabberworm/php-css-parser, which Dompdf uses to read the PDF's CSS, to 9.5.0. PDFs look the same as in 0.4.0.
+* Drop thecodingmachine/safe, which the new parser no longer needs.
 
 = 0.4.0 =
 * Add automatic updates from GitHub releases (Plugin Update Checker 6.0). Updates show up under Dashboard → Updates like any other plugin. Sites on 0.3.1 or older need this version installed by hand once.
