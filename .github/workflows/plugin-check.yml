@@ -1,0 +1,44 @@
+name: Plugin Check
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pull-requests: write # lets the action post its results as a PR comment
+
+jobs:
+  plugin-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Check the same files release.yml puts in the zip, in a folder named
+      # after the plugin slug, so CLAUDE.md, renovate.json and .github/
+      # are not scanned.
+      - name: Build plugin folder
+        run: |
+          mkdir recipe-sellable-pdf
+          cp -r recipe-sellable-pdf.php readme.txt LICENSE composer.json composer.lock includes templates vendor recipe-sellable-pdf/
+          # Vendored packages can carry hidden files (a .gitkeep in
+          # thecodingmachine/safe). Plugin Check rejects hidden files.
+          find recipe-sellable-pdf -name '.*' -type f -delete
+
+      - name: Run Plugin Check
+        uses: WordPress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1.1.9
+        with:
+          build-dir: ./recipe-sellable-pdf
+          # Vendored upstream code (Dompdf, Plugin Update Checker). Its
+          # findings are not ours to fix.
+          exclude-directories: vendor
+          # These rules only apply to plugins hosted on WordPress.org. This
+          # plugin updates itself from GitHub on purpose.
+          ignore-codes: |
+            plugin_updater_detected
+            update_modification_detected
+          # Fail on warnings too, not just errors.
+          strict: true

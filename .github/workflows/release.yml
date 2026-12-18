@@ -1,0 +1,47 @@
+name: Release Plugin
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Extract version from tag
+        id: version
+        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Patch version in plugin header and RSPDF_VERSION
+        run: |
+          sed -i "s/^Version: .*/Version: ${{ steps.version.outputs.version }}/" recipe-sellable-pdf.php
+          sed -i "s/define( 'RSPDF_VERSION', '[^']*' );/define( 'RSPDF_VERSION', '${{ steps.version.outputs.version }}' );/" recipe-sellable-pdf.php
+
+      - name: Patch stable tag in readme.txt
+        run: |
+          sed -i "s/^Stable tag: .*/Stable tag: ${{ steps.version.outputs.version }}/" readme.txt
+
+      # The top folder must be named recipe-sellable-pdf, the folder every
+      # site already has the plugin in. vendor/ is committed, so the zip is
+      # install-ready with no composer step.
+      - name: Build zip
+        run: |
+          mkdir recipe-sellable-pdf
+          cp -r recipe-sellable-pdf.php readme.txt LICENSE composer.json composer.lock includes templates vendor recipe-sellable-pdf/
+          # Vendored packages can carry hidden files (a .gitkeep in
+          # thecodingmachine/safe). Plugin Check rejects hidden files.
+          find recipe-sellable-pdf -name '.*' -type f -delete
+          zip -r recipe-sellable-pdf.zip recipe-sellable-pdf/
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        with:
+          files: recipe-sellable-pdf.zip
+          generate_release_notes: true

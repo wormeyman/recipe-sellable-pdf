@@ -2,9 +2,9 @@
 Contributors: wormeyman
 Tags: wprm, wp-recipe-maker, pdf, recipe
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.3.1
+Stable tag: 0.4.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -28,6 +28,8 @@ This plugin bundles Dompdf via Composer. The release zip already includes `vendo
 2. Activate the plugin.
 3. Make sure WP Recipe Maker is also active.
 
+After that, new versions arrive through Dashboard → Updates. The plugin checks this plugin's GitHub releases for them.
+
 == Usage ==
 
 * **In wp-admin:** WP Recipe Maker → Sellable PDF → click "Download PDF" on the recipe you want.
@@ -50,6 +52,11 @@ This plugin reads that setting via `WPRM_Recipe::author()` and falls back to the
 * The `mbstring` and `gd` PHP extensions (standard on all modern WordPress hosts).
 
 == Changelog ==
+
+= 0.4.0 =
+* Add automatic updates from GitHub releases (Plugin Update Checker 6.0). Updates show up under Dashboard → Updates like any other plugin. Sites on 0.3.1 or older need this version installed by hand once.
+* Add an Update URI header so WordPress.org never offers a same-named plugin as an update.
+* Tested up to WordPress 7.2.
 
 = 0.3.1 =
 * Security: update Dompdf to 3.1.6.
